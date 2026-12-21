@@ -3,61 +3,386 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Praia Gancho: sobrevivência tranquila numa jangada, sozinho ou com amigos. Um jogo da Praia Mar Dev.">
-<title>Praia Gancho</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600&display=swap">
-<style>
-/* A plain reading page in the game's sea colors: one column, the policy in Portuguese, then in English. */
-:root {
-	--bg: #f3f8fa;
-	--fg: #14303d;
-	--muted: #4f6a76;
-	--line: #cfe0e7;
-	--accent: #0e7a8f;
-	--card: #ffffff;
-	--display: 'Nunito', system-ui, sans-serif;
-	--body: 'Nunito Sans', system-ui, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme="light"]) { --bg: #0b1d25; --fg: #e3f0f4; --muted: #9db6c0; --line: #1f3a46; --accent: #5cc9d9; --card: #102833; color-scheme: dark; }
-}
-:root[data-theme="dark"] { --bg: #0b1d25; --fg: #e3f0f4; --muted: #9db6c0; --line: #1f3a46; --accent: #5cc9d9; --card: #102833; color-scheme: dark; }
-body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; }
-.pagina { max-width: 44rem; margin: 0 auto; padding-block: 2.5rem 4rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 2.5rem; }
-header { display: flex; flex-direction: column; gap: .35rem; }
-.marca { font-family: var(--display); font-weight: 800; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-h1 { font-family: var(--display); font-weight: 900; font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.1; margin: 0; text-wrap: balance; }
-.data { color: var(--muted); font-size: .9rem; margin: 0; }
-nav { display: flex; gap: .75rem; flex-wrap: wrap; font-size: .9rem; }
-nav a { color: var(--accent); font-weight: 600; }
-section { display: flex; flex-direction: column; gap: 1rem; }
-h2 { font-family: var(--display); font-weight: 800; font-size: 1.35rem; margin: 0; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
-h3 { font-family: var(--display); font-weight: 800; font-size: 1.02rem; margin: 0; }
-.item { display: flex; flex-direction: column; gap: .25rem; }
-.item p { margin: 0; }
-.contato { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .2rem; }
-.contato .rotulo { font-size: .8rem; color: var(--muted); }
-.contato .email { font-weight: 600; user-select: all; word-break: break-all; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-</style>
-<style>.links { display: flex; flex-direction: column; gap: .5rem; } .links a { color: var(--accent); font-weight: 600; }</style>
+<title>Praia Gancho · Jogo de sobrevivência na jangada, parecido com Raft · Android e Windows</title>
+<meta name="description" content="Jogo de sobrevivência na jangada para Android e Windows, parecido com Raft e Stranded Deep. Lance o gancho, construa, pesque e mergulhe. Demo grátis.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b3a52">
+<link rel="canonical" href="https://megashooterx.github.io/praia-gancho/">
+<link rel="alternate" hreflang="pt-BR" href="https://megashooterx.github.io/praia-gancho/">
+<link rel="alternate" hreflang="en" href="https://megashooterx.github.io/praia-gancho/en/">
+<link rel="alternate" hreflang="es" href="https://megashooterx.github.io/praia-gancho/es/">
+<link rel="alternate" hreflang="fr" href="https://megashooterx.github.io/praia-gancho/fr/">
+<link rel="alternate" hreflang="de" href="https://megashooterx.github.io/praia-gancho/de/">
+<link rel="alternate" hreflang="it" href="https://megashooterx.github.io/praia-gancho/it/">
+<link rel="alternate" hreflang="id" href="https://megashooterx.github.io/praia-gancho/id/">
+<link rel="alternate" hreflang="vi" href="https://megashooterx.github.io/praia-gancho/vi/">
+<link rel="alternate" hreflang="tr" href="https://megashooterx.github.io/praia-gancho/tr/">
+<link rel="alternate" hreflang="ru" href="https://megashooterx.github.io/praia-gancho/ru/">
+<link rel="alternate" hreflang="pl" href="https://megashooterx.github.io/praia-gancho/pl/">
+<link rel="alternate" hreflang="zh-Hans" href="https://megashooterx.github.io/praia-gancho/zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://megashooterx.github.io/praia-gancho/zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://megashooterx.github.io/praia-gancho/ja/">
+<link rel="alternate" hreflang="ko" href="https://megashooterx.github.io/praia-gancho/ko/">
+<link rel="alternate" hreflang="x-default" href="https://megashooterx.github.io/praia-gancho/en/">
+<link rel="icon" type="image/png" sizes="48x48" href="img/icone-48.png">
+<link rel="apple-touch-icon" href="img/icone-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Praia Gancho">
+<meta property="og:title" content="Praia Gancho · Sobreviva, construa, explore">
+<meta property="og:description" content="Jogo de sobrevivência tranquila na jangada, para quem gosta de Raft e The Forest. Android, Windows e demo grátis no navegador.">
+<meta property="og:image" content="https://megashooterx.github.io/praia-gancho/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Praia Gancho: jogo de sobrevivência na jangada, parecido com Raft, para Android e Windows">
+<meta property="og:url" content="https://megashooterx.github.io/praia-gancho/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Praia Gancho · Sobreviva, construa, explore">
+<meta name="twitter:description" content="Jogo de sobrevivência tranquila na jangada, para quem gosta de Raft e The Forest. Android, Windows e demo grátis no navegador.">
+<meta name="twitter:image" content="https://megashooterx.github.io/praia-gancho/img/og.jpg">
+<link rel="preload" href="fonts/nunito-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/camadas/mar.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Praia Gancho","url":"https://megashooterx.github.io/praia-gancho/","image":"https://megashooterx.github.io/praia-gancho/img/og.jpg","description":"Jogo de sobrevivência na jangada, parecido com Raft: lance o gancho, construa, pesque, mergulhe e explore ilhas, sozinho ou com até 3 amigos.","inLanguage":"pt-BR","genre":["Survival","Adventure","Simulation"],"gamePlatform":["Android","Windows"],"applicationCategory":"GameApplication","operatingSystem":"Android, Windows","keywords":"jogo de sobrevivência, jangada, náufrago, construir barco, pesca, mergulho, ilhas, mundo aberto, cooperativo, sem internet, grátis","screenshot":["https://megashooterx.github.io/praia-gancho/img/tela-pt-1.webp","https://megashooterx.github.io/praia-gancho/img/tela-pt-2.webp","https://megashooterx.github.io/praia-gancho/img/tela-pt-3.webp"],"publisher":{"@type":"Organization","name":"Praia Mar Dev"},"isSimilarTo":[{"@type":"VideoGame","name":"Raft"},{"@type":"VideoGame","name":"Stranded Deep"},{"@type":"VideoGame","name":"Subnautica"},{"@type":"VideoGame","name":"The Forest"},{"@type":"VideoGame","name":"Don’t Starve Together"},{"@type":"VideoGame","name":"Dredge"}],"sameAs":["https://play.google.com/store/apps/details?id=br.com.praiamar.praiagancho","https://apps.microsoft.com/detail/9NF1RS4X7NVP","https://megashooterx.itch.io/praia-gancho"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"pt-BR","mainEntity":[{"@type":"Question","name":"Existe um jogo parecido com Raft para celular?","acceptedAnswer":{"@type":"Answer","text":"Existe: o Praia Gancho é um jogo de sobrevivência numa jangada para Android e Windows, com gancho, construção, pesca, mergulho e jogar junto. Experimente a demo grátis no navegador."}},{"@type":"Question","name":"É grátis?","acceptedAnswer":{"@type":"Answer","text":"No Android é grátis para baixar, e a demo do itch.io é grátis e sem cadastro. Os detalhes de cada loja estão na página dela."}},{"@type":"Question","name":"Precisa de internet?","acceptedAnswer":{"@type":"Answer","text":"Não é obrigatória: o jogo foi feito para jogar sem internet, com o celular deitado. Só jogar junto e o placar pedem conexão."}},{"@type":"Question","name":"Dá para jogar com amigos?","acceptedAnswer":{"@type":"Answer","text":"Dá: até 4 náufragos na mesma jangada, no Wi-Fi de casa ou pela internet, numa sala aberta ou com um código."}},{"@type":"Question","name":"Dá para jogar o Praia Gancho no PC?","acceptedAnswer":{"@type":"Answer","text":"Dá: há a versão para Windows na Microsoft Store e a demo grátis no navegador, no itch.io."}},{"@type":"Question","name":"Qual a diferença entre a demo e o jogo completo?","acceptedAnswer":{"@type":"Answer","text":"A demo é o primeiro capítulo, até o rádio responder, e roda no navegador. No jogo completo estão a história inteira, o mar gigante, o mergulho, os motores, os bichos e jogar junto."}},{"@type":"Question","name":"Tem para iPhone?","acceptedAnswer":{"@type":"Answer","text":"Por enquanto só para Android e Windows. A demo roda no navegador de qualquer aparelho."}},{"@type":"Question","name":"Achei um erro ou tenho uma ideia.","acceptedAnswer":{"@type":"Answer","text":"Conte na sua avaliação da loja ou use o contato da página de privacidade. A gente lê tudo e corrige."}}]}</script>
 </head>
 <body>
-<main class="pagina">
-	<header>
-		<span class="marca">Praia Mar Dev</span>
-		<h1>Praia Gancho</h1>
-		<p>Sobrevivência tranquila numa jangada: pesque o que o mar traz com o gancho, aumente a jangada, explore ilhas e
-		navegue com até quatro amigos. Para Android e Windows.</p>
-		<p lang="en">A calm survival game on a raft: hook what the sea brings, build your raft, explore islands and sail
-		with up to four friends. For Android and Windows.</p>
-	</header>
-	<section class="links">
-		<a href="privacidade.html">Política de privacidade · Privacy policy</a>
-		<a href="exclusao-de-dados.html">Exclusão de dados · Data deletion</a>
-	</section>
-	<div class="contato"><span class="rotulo">Contato · Contact</span><span class="email">rhuangpc@gmail.com</span></div>
+<script>window.PG_RAIZ = ''; window.PG_LANG = 'pt';</script>
+<a class="pular" href="#sobre">Ir para o conteúdo</a>
+
+<nav class="barra" id="barra" aria-label="Principal">
+	<a class="barra-marca" href="#topo" aria-label="Praia Gancho"><img src="img/icone-48.png" alt="" width="36" height="36"><span>Praia Gancho</span></a>
+	<ul class="barra-links" id="barraLinks">
+		<li><a href="#historia"><img src="img/i/historia.webp" alt="" width="22" height="22">A história</a></li>
+		<li><a href="#jogo"><img src="img/i/jangada.webp" alt="" width="22" height="22">O jogo</a></li>
+		<li><a href="#pesque"><img src="img/i/gancho.webp" alt="" width="22" height="22">Pesque</a></li>
+		<li><a href="#peixes"><img src="img/i/vara.webp" alt="" width="22" height="22">Peixes</a></li>
+		<li><a href="wiki/"><img src="img/i/pesquisas.webp" alt="" width="22" height="22">Wiki</a></li>
+		<li><a href="#momentos"><img src="img/i/diario.webp" alt="" width="22" height="22">Momentos</a></li>
+		<li><a href="#jogar"><img src="img/i/bussola.webp" alt="" width="22" height="22">Jogar</a></li>
+	</ul>
+	<details class="langs" id="langs"><summary aria-label="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Português</span></summary><ul><li><a href="" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português</a></li><li><a href="en/" hreflang="en" lang="en">English</a></li><li><a href="es/" hreflang="es" lang="es">Español</a></li><li><a href="fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="it/" hreflang="it" lang="it">Italiano</a></li><li><a href="id/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="tr/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="pl/" hreflang="pl" lang="pl">Polski</a></li><li><a href="zh-cn/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="zh-tw/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="ko/" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+	<a class="btn btn-coral btn-p barra-cta" href="#jogar">Jogar grátis</a>
+	<button class="barra-menu" id="barraMenu" type="button" aria-expanded="false" aria-controls="barraLinks" aria-label="Abrir o menu"><i></i><i></i><i></i></button>
+</nav>
+
+<div class="sugestao" id="sugestao" hidden>
+	<span id="sugestaoTxt"></span>
+	<a class="btn btn-ouro btn-p" id="sugestaoIr" href="#"></a>
+	<button type="button" id="sugestaoX" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+
+<!-- ============================================================ capa -->
+<header class="hero" id="topo">
+	<div class="capa-mar" aria-hidden="true">
+		<div class="capa-quadro" id="quadro">
+			<div class="capa-camada" data-fundo="0.15">
+				<img class="capa-peca capa-ceu" src="img/camadas/ceu.webp" alt="" style="left:0%;top:0%;width:100%;height:31.111%" fetchpriority="high">
+				<i class="capa-luz capa-sol"></i>
+				<i class="capa-lua"></i>
+				<div class="estrelas" id="estrelas"></div>
+			</div>
+			<div class="capa-camada capa-ondas" data-fundo="0.5">
+				<img class="capa-peca capa-oceano" src="img/camadas/mar.webp" alt="" style="left:0%;top:28.519%;width:100%;height:71.481%" fetchpriority="high">
+				<i class="capa-estrela capa-agua-1"></i><i class="capa-estrela capa-agua-2"></i><i class="capa-estrela capa-agua-3"></i>
+			</div>
+			<div class="capa-camada" data-fundo="0.6"><img class="capa-peca capa-ilha" src="img/camadas/ilha.webp" alt="" style="left:71.094%;top:4.907%;width:28.906%;height:34.167%"></div>
+			<div class="capa-camada" data-fundo="1.7"><img class="capa-peca capa-gaivota1" src="img/camadas/gaivota1.webp" alt="" style="left:66.5%;top:11.5%;width:7.865%;height:6.019%"></div>
+			<div class="capa-camada" data-fundo="1.4"><img class="capa-peca capa-gaivota2" src="img/camadas/gaivota2.webp" alt="" style="left:73.4%;top:16%;width:5.833%;height:5.185%"></div>
+			<div class="capa-camada" data-fundo="1.1"><img class="capa-peca capa-gaivota3" src="img/camadas/gaivota3.webp" alt="" style="left:69.8%;top:21.5%;width:2.656%;height:2.87%"></div>
+			<div class="capa-camada" data-fundo="1.2">
+				<div class="capa-balanco">
+					<img class="capa-peca capa-jangada" src="img/camadas/jangada.webp" alt="" style="left:7.604%;top:24.63%;width:69.479%;height:73.241%">
+					<i class="capa-luz capa-fogo"></i><i class="capa-luz capa-forno"></i>
+					<div class="capa-camada capa-quem" data-fundo="0.12">
+						<img class="capa-peca capa-naufrago" src="img/camadas/menino.webp" alt="" style="left:40.26%;top:40.278%;width:42.24%;height:42.407%">
+						<i class="capa-estrela capa-ponta"></i>
+					</div>
+				</div>
+			</div>
+			<div class="capa-camada" data-fundo="2.2"><img class="capa-peca capa-barril" src="img/camadas/barril.webp" alt="" style="left:82.604%;top:50%;width:8.438%;height:11.111%"></div>
+			<div class="capa-camada" data-fundo="2.8"><img class="capa-peca capa-tubarao" src="img/camadas/tubarao.webp" alt="" style="left:83.906%;top:72.13%;width:8.594%;height:12.407%"></div>
+		</div>
+	</div>
+
+	<div class="hero-conteudo">
+		<p class="hero-kicker">Jogo de sobrevivência na jangada · para quem gosta de Raft</p>
+		<h1 class="logo"><img src="img/logo.webp" alt="Praia Gancho" width="960" height="553" fetchpriority="high"><span class="sr">Praia Gancho: jogo de sobrevivência na jangada, parecido com Raft, para Android e Windows</span></h1>
+		<div class="hero-caixa">
+			<p class="hero-slogan">Sobreviva · Construa · Explore</p>
+			<p class="hero-sub">Lance o gancho, puxe o que boia, amarre tábua com tábua e transforme a jangada na sua casa.</p>
+		</div>
+		<div class="botoes">
+			<a class="btn btn-verde btn-g" href="https://play.google.com/store/apps/details?id=br.com.praiamar.praiagancho&amp;hl=pt_BR&amp;referrer=utm_source%3Dsite%26utm_medium%3Dhotsite%26utm_campaign%3Dtopo" rel="noopener">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.2v17.6c0 .6.7 1 1.2.6L21 12 6.2 2.6C5.7 2.2 5 2.6 5 3.2z"/></svg>
+				<span>Baixar no Google Play</span>
+			</a>
+			<a class="btn btn-azul btn-g" href="https://apps.microsoft.com/detail/9NF1RS4X7NVP?hl=pt-br" rel="noopener">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5l8.2-1.1v8H3zM12.2 3.3L21 2v9.4h-8.8zM3 12.6h8.2v8L3 19.500zM12.2 12.6H21V22l-8.8-1.300z"/></svg>
+				<span>Baixar na Microsoft Store</span>
+			</a>
+			<a class="btn btn-ouro btn-g" href="https://megashooterx.itch.io/praia-gancho" rel="noopener">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14l3 5v2.500a2.500 2.500 0 01-4.500 1.500 2.500 2.500 0 01-3.500 0 2.500 2.500 0 01-3.500 0 2.500 2.500 0 01-3.500 0A2.500 2.500 0 012 10.500V8zM5 13.500c.7 0 1.400-.2 2-.6V21h10v-8.100c.6.4 1.300.6 2 .6V21a1 1 0 01-1 1H6a1 1 0 01-1-1z"/></svg>
+				<span>Jogar a demo grátis</span>
+			</a>
+		</div>
+		<p class="hero-nota">Para Android e Windows · 15 línguas · a demo roda no navegador</p>
+	</div>
+
+	<button class="dianoite" id="diaNoite" type="button" aria-pressed="false" aria-label="Mudar para a noite" data-dia="Mudar para o dia" data-noite="Mudar para a noite">
+		<img class="dn-sol" src="img/i/sol.webp" alt="" width="40" height="40">
+		<img class="dn-lua" src="img/i/lua.webp" alt="" width="40" height="40">
+	</button>
+	<p class="hero-mexa">Mexa o mouse, ou incline o celular</p>
+	<a class="rolar" href="#sobre" aria-label="Role para ver o mar"><i></i></a>
+</header>
+
+<main id="conteudo">
+
+<!-- ============================================================ o que é -->
+<section class="sec sec-sobre" id="sobre">
+	<div class="onda-topo" aria-hidden="true"></div>
+	<div class="miolo miolo-f">
+		<header class="sec-cab">
+			<h2 class="placa"><span>Um jogo de sobrevivência na jangada, para celular e PC</span></h2>
+		</header>
+		<p class="sec-texto sec-texto-l">Praia Gancho é um jogo de sobrevivência e construção no mar. Você é um náufrago numa jangada: lança o gancho para puxar o que boia, amplia a jangada tábua por tábua, pesca, cozinha, planta, mergulha e explora dezenas de ilhas.</p>
+		<p class="sec-texto sec-texto-l">Se você procura um jogo parecido com Raft para Android, um survival de barco para jogar no celular ou um jogo de náufrago tranquilo para jogar com amigos, o Praia Gancho foi feito para você: visão de cima, controles de toque, modo Tranquilo e jogo sem internet obrigatória.</p>
+		<ul class="tags"><li>jogo de sobrevivência</li><li>jangada</li><li>náufrago</li><li>construir barco</li><li>pesca</li><li>mergulho</li><li>ilhas</li><li>mundo aberto</li><li>cooperativo</li><li>sem internet</li><li>grátis</li></ul>
+	</div>
+</section>
+
+<!-- ============================================================ história -->
+<section class="sec sec-historia" id="historia">
+	<div class="miolo">
+		<header class="sec-cab">
+			<h2 class="placa"><span>Uma garrafa no horizonte</span></h2>
+			<p class="sec-texto">Você acorda sozinho(a) numa jangada de quatro tábuas, no meio de um mar sem fim. Um rádio velho, uma garrafa com um bilhete e uma criança perdida no mar. Siga a história em oito capítulos, até o final, ou jogue livre.</p>
+		</header>
+
+		<div class="his-palco">
+			<div class="his-mar" aria-hidden="true">
+				<span class="brilho b1"></span><span class="brilho b2"></span><span class="brilho b3"></span>
+			</div>
+			<button class="garrafa" id="garrafa" type="button" aria-haspopup="dialog" aria-label="Abrir a garrafa">
+				<img src="img/i/garrafa.webp" alt="" width="160" height="160">
+				<span class="garrafa-dica">Toque na garrafa</span>
+			</button>
+			<ul class="elenco">
+				<li><img src="img/i/iara.webp" alt="Iara" width="96" height="96"><b>Iara</b><span>Joga uma garrafa por dia</span></li>
+				<li><img src="img/i/nino.webp" alt="Nino" width="96" height="96"><b>Nino</b><span>Uma criança perdida no mar</span></li>
+				<li><img src="img/i/velhoDente.webp" alt="Velho Dente" width="96" height="96"><b>Velho Dente</b><span>O nome que os pescadores falam baixinho</span></li>
+			</ul>
+		</div>
+
+		<div class="caps">
+			<h3 class="caps-titulo">Os oito capítulos</h3>
+			<ol class="caps-lista"><li>O sinal</li><li>Mar aberto</li><li>Três apitos</li><li>O Velho Dente</li><li>Maré Mansa</li><li>Rumo de casa</li><li>O que o fundo guarda</li><li>O farol</li></ol>
+		</div>
+	</div>
+</section>
+
+<!-- ============================================================ o jogo -->
+<section class="sec sec-jogo" id="jogo">
+	<div class="miolo">
+		<header class="sec-cab">
+			<h2 class="placa"><span>Tudo o que cabe numa jangada</span></h2>
+			<p class="sec-texto">Cada jogo novo tem um mar diferente. Escolha uma coisa para ver de perto.</p>
+		</header>
+
+		<div class="vitrine">
+			<div class="abas" id="abas" role="tablist" aria-orientation="vertical"><button class="aba" role="tab" id="aba1" aria-selected="true" aria-controls="painel1" tabindex="0" data-i="1"><img src="img/i/jangada.webp" alt="" width="42" height="42" loading="lazy"><span>Construa a sua jangada</span></button><button class="aba" role="tab" id="aba2" aria-selected="false" aria-controls="painel2" tabindex="-1" data-i="2"><img src="img/i/tubarao.webp" alt="" width="42" height="42" loading="lazy"><span>Cuidado com o tubarão</span></button><button class="aba" role="tab" id="aba3" aria-selected="false" aria-controls="painel3" tabindex="-1" data-i="3"><img src="img/i/mapa.webp" alt="" width="42" height="42" loading="lazy"><span>Explore um mar gigante</span></button><button class="aba" role="tab" id="aba4" aria-selected="false" aria-controls="painel4" tabindex="-1" data-i="4"><img src="img/i/mergulhar.webp" alt="" width="42" height="42" loading="lazy"><span>Mergulhe</span></button><button class="aba" role="tab" id="aba5" aria-selected="false" aria-controls="painel5" tabindex="-1" data-i="5"><img src="img/i/vara.webp" alt="" width="42" height="42" loading="lazy"><span>Pesca de verdade</span></button><button class="aba" role="tab" id="aba6" aria-selected="false" aria-controls="painel6" tabindex="-1" data-i="6"><img src="img/i/tesouro.webp" alt="" width="42" height="42" loading="lazy"><span>Criaturas lendárias</span></button><button class="aba" role="tab" id="aba7" aria-selected="false" aria-controls="painel7" tabindex="-1" data-i="7"><img src="img/i/tempestade.webp" alt="" width="42" height="42" loading="lazy"><span>Dia, noite e tempestade</span></button><button class="aba" role="tab" id="aba8" aria-selected="false" aria-controls="painel8" tabindex="-1" data-i="8"><img src="img/i/roupa.webp" alt="" width="42" height="42" loading="lazy"><span>Crie o seu náufrago</span></button></div>
+			<div class="paineis" id="paineis"><article class="tela" id="painel1" role="tabpanel" aria-labelledby="aba1"><figure class="tela-foto"><img src="img/tela-pt-1.webp" alt="Construa a sua jangada · Praia Gancho" width="1600" height="900"></figure><div class="tela-texto"><h3>Construa a sua jangada</h3><p>Pisos, paredes, telhado, escada e um andar de cima. Bancada, fornalha, purificador, oficina mecânica, estação elétrica e bomba d’água. Vela, remo, leme, âncora e motor com piloto automático. Aquário e troféus para os seus melhores peixes.</p></div></article><article class="tela" id="painel2" role="tabpanel" aria-labelledby="aba2" hidden><figure class="tela-foto"><img src="img/tela-pt-2.webp" alt="Cuidado com o tubarão · Praia Gancho" width="1600" height="900" loading="lazy"></figure><div class="tela-texto"><h3>Cuidado com o tubarão</h3><p>Ele ronda a jangada e às vezes morde um piso. Defenda-se com a lança, ponha pontas no casco e conserte o que ele quebrar.</p></div></article><article class="tela" id="painel3" role="tabpanel" aria-labelledby="aba3" hidden><figure class="tela-foto"><img src="img/tela-pt-3.webp" alt="Explore um mar gigante · Praia Gancho" width="1600" height="900" loading="lazy"></figure><div class="tela-texto"><h3>Explore um mar gigante</h3><p>Dezenas de ilhas para descobrir: coqueirais, rochedos e ilhas de minério, ruínas com caixas, faróis velhos, plataformas abandonadas e barcos à deriva. Golfinhos acompanham a jangada. Quanto mais longe, mais rico.</p></div></article><article class="tela" id="painel4" role="tabpanel" aria-labelledby="aba4" hidden><figure class="tela-foto"><img src="img/tela-pt-4.webp" alt="Mergulhe · Praia Gancho" width="1600" height="900" loading="lazy"></figure><div class="tela-texto"><h3>Mergulhe</h3><p>Faça o snorkel e o cilindro de ar e desça em jardins de coral, navios naufragados e jazidas no fundo do mar.</p></div></article><article class="tela" id="painel5" role="tabpanel" aria-labelledby="aba5" hidden><figure class="tela-foto"><img src="img/tela-pt-5.webp" alt="Pesca de verdade · Praia Gancho" width="1600" height="900" loading="lazy"></figure><div class="tela-texto"><h3>Pesca de verdade</h3><p>24 espécies de peixe, cada uma com o seu lugar e a sua hora. Varas e iscas melhores para peixes maiores, recordes para disputar com os amigos e o peixe do dia.</p><a class="tela-link" href="#peixes">Ver o atlas dos peixes →</a></div></article><article class="tela" id="painel6" role="tabpanel" aria-labelledby="aba6" hidden><figure class="tela-foto"><img src="img/tela-pt-6.webp" alt="Criaturas lendárias · Praia Gancho" width="1600" height="900" loading="lazy"></figure><div class="tela-texto"><h3>Criaturas lendárias</h3><p>Além do tubarão, há criaturas lendárias esperando nos cantos do mar. Prepare-se antes de ir longe.</p></div></article><article class="tela" id="painel7" role="tabpanel" aria-labelledby="aba7" hidden><figure class="tela-foto"><img src="img/tela-pt-7.webp" alt="Dia, noite e tempestade · Praia Gancho" width="1600" height="900" loading="lazy"></figure><div class="tela-texto"><h3>Dia, noite e tempestade</h3><p>O sol nasce e se põe, a noite pede uma lamparina e a tempestade traz raios e estragos. Vem chuva, neblina e frio: um teto ou um fogo aceso aquecem. Durma numa cama boa e acorde com energia.</p></div></article><article class="tela" id="painel8" role="tabpanel" aria-labelledby="aba8" hidden><figure class="tela-foto"><img src="img/tela-pt-8.webp" alt="Crie o seu náufrago · Praia Gancho" width="1600" height="900" loading="lazy"></figure><div class="tela-texto"><h3>Crie o seu náufrago</h3><p>Homem ou mulher, com muitas roupas, chapéus e acessórios para liberar. Habilidades que sobem com o uso, talentos, pesquisas, metas com estrelas, galinhas e lhamas para criar e bichos de estimação.</p><ul class="armario" aria-hidden="true"><li><img src="img/loja/chapeu-pirata.webp" alt="" width="64" height="64" loading="lazy"></li><li><img src="img/loja/chapeu-capitao.webp" alt="" width="64" height="64" loading="lazy"></li><li><img src="img/loja/chapeu-palha.webp" alt="" width="64" height="64" loading="lazy"></li><li><img src="img/loja/chapeu-pescador.webp" alt="" width="64" height="64" loading="lazy"></li><li><img src="img/loja/oculos-oculos.webp" alt="" width="64" height="64" loading="lazy"></li><li><img src="img/loja/chapeu-tiara.webp" alt="" width="64" height="64" loading="lazy"></li><li><img src="img/loja/acessorio-conchas.webp" alt="" width="64" height="64" loading="lazy"></li><li><img src="img/loja/acessorio-mochila.webp" alt="" width="64" height="64" loading="lazy"></li><li><img src="img/loja/roupa-homem-astronauta.webp" alt="" width="64" height="64" loading="lazy"></li><li><img src="img/loja/cabeca-mulher-bruxa.webp" alt="" width="64" height="64" loading="lazy"></li></ul></div></article></div>
+		</div>
+
+		<h3 class="sub-titulo">E tem mais</h3>
+		<ul class="cartoes"><li class="revela"><img src="img/i/corda.webp" alt="" width="60" height="60" loading="lazy"><h4>Sobreviva no seu ritmo</h4><p>Pegue tábuas, plástico, folhas, cocos e barris que vêm com a maré. Cozinhe, ferva água e plante melancia, cenoura e abóbora. Modo Tranquilo, Normal, Difícil ou Criativo.</p></li><li class="revela"><img src="img/i/junto.webp" alt="" width="60" height="60" loading="lazy"><h4>Jogue junto</h4><p>Até 4 náufragos na mesma jangada, no Wi-Fi de casa ou pela internet: entre numa sala aberta ou chame um amigo com um código.</p></li><li class="revela"><img src="img/i/mapa.webp" alt="" width="60" height="60" loading="lazy"><h4>Na sua língua</h4><p>Português, English, Español, Français, Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, Türkçe, Русский, Polski, 简体中文, 繁體中文, 日本語, 한국어.</p></li><li class="revela"><img src="img/i/bussola.webp" alt="" width="60" height="60" loading="lazy"><h4>Feito para o celular</h4><p>Jogo sem internet obrigatória, pensado para o celular deitado. No computador, teclado, mouse ou controle.</p></li><li class="revela"><img src="img/i/galinha.webp" alt="" width="60" height="60" loading="lazy"><h4>Bichos e hortas</h4><p>Galinhas e lhamas para criar, gatos e cães de estimação, canteiros, aquário e troféus: a jangada vira sítio.</p></li><li class="revela"><img src="img/i/historia.webp" alt="" width="60" height="60" loading="lazy"><h4>Uma história opcional</h4><p>Oito capítulos com prêmios. Se preferir, ignore tudo e jogue livre, sem pressa.</p></li></ul>
+	</div>
+</section>
+
+<!-- ============================================================ mini-jogo -->
+<section class="sec sec-pesque" id="pesque">
+	<div class="miolo">
+		<header class="sec-cab">
+			<h2 class="placa"><span>Lance o gancho</span></h2>
+			<p class="sec-texto">Teste aqui mesmo. Clique ou toque onde quer acertar: no jogo o gancho é preciso, não existe mira automática.</p>
+		</header>
+
+		<div class="gancho-moldura">
+			<div class="gancho-hud" aria-live="polite">
+				<ul class="gancho-bolsa" id="gBolsa"></ul>
+				<div class="gancho-missao">
+					<b>Capítulo 1 · O sinal</b>
+					<span id="gMissao">Pegue 6 coisas do mar</span>
+					<div class="gancho-barra"><i id="gBarra"></i></div>
+					<em id="gConta">0/6</em>
+				</div>
+			</div>
+			<canvas id="gancho" tabindex="0" role="img" aria-label="Jogo do gancho: lance o gancho nas coisas que boiam"></canvas>
+			<div class="gancho-aviso" id="gAviso" aria-live="polite"></div>
+			<div class="gancho-dica" id="gDica">Mire e solte o gancho</div>
+			<div class="gancho-fim" id="gFim" hidden>
+				<h3>Isso foi só o começo.</h3>
+				<p>No jogo de verdade tem a jangada inteira para construir, mares gigantes e a história toda.</p>
+				<div class="botoes botoes-c">
+					<a class="btn btn-verde" href="https://play.google.com/store/apps/details?id=br.com.praiamar.praiagancho&amp;hl=pt_BR&amp;referrer=utm_source%3Dsite%26utm_medium%3Dhotsite%26utm_campaign%3Dminijogo" rel="noopener">Baixar no Google Play</a>
+					<a class="btn btn-ouro" href="https://megashooterx.itch.io/praia-gancho" rel="noopener">Jogar a demo grátis</a>
+				</div>
+			</div>
+		</div>
+		<p class="gancho-teclado"><button class="btn btn-azul btn-p" id="gBtn" type="button" title="Para quem usa o teclado: lança o gancho na coisa mais perto">Lançar no mais próximo</button></p>
+	</div>
+</section>
+
+<!-- ============================================================ peixes -->
+<section class="sec sec-peixes" id="peixes">
+	<div class="miolo">
+		<header class="sec-cab">
+			<h2 class="placa"><span>Atlas dos peixes</span></h2>
+			<p class="sec-texto">As 24 espécies do jogo, com o lugar, a hora, a isca e a vara de cada uma. É a mesma tabela que o jogo mostra a quem joga.</p>
+		</header>
+
+		<div class="atlas-filtros" id="filtros">
+			<div class="grupo" role="group" aria-labelledby="fH"><span id="fH">Quando</span><div id="fHora"><button class="chip" type="button" data-v="todos" aria-pressed="true">Todos</button><button class="chip" type="button" data-v="dia" aria-pressed="false"><img src="img/i/sol.webp" alt="" width="20" height="20">De dia</button><button class="chip" type="button" data-v="noite" aria-pressed="false"><img src="img/i/lua.webp" alt="" width="20" height="20">À noite</button><button class="chip" type="button" data-v="crepusculo" aria-pressed="false"><img src="img/i/amanhecer.webp" alt="" width="20" height="20">No amanhecer e no entardecer</button></div></div>
+			<div class="grupo" role="group" aria-labelledby="fL"><span id="fL">Onde</span><div id="fHab"><button class="chip" type="button" data-v="todos" aria-pressed="true">Todos</button><button class="chip" type="button" data-v="raso" aria-pressed="false"><img src="img/i/onda.webp" alt="" width="20" height="20">Água rasa</button><button class="chip" type="button" data-v="recife" aria-pressed="false"><img src="img/i/coral.webp" alt="" width="20" height="20">Recife de coral</button><button class="chip" type="button" data-v="aberto" aria-pressed="false"><img src="img/i/cardume.webp" alt="" width="20" height="20">Mar aberto</button><button class="chip" type="button" data-v="fundo" aria-pressed="false"><img src="img/i/maisFundo.webp" alt="" width="20" height="20">Água funda</button></div></div>
+			<div class="grupo" role="group" aria-labelledby="fR"><span id="fR">Raridade</span><div id="fRaro"><button class="chip" type="button" data-v="todos" aria-pressed="true">Todos</button><button class="chip" type="button" data-v="0" aria-pressed="false">Comum</button><button class="chip" type="button" data-v="1" aria-pressed="false">Incomum</button><button class="chip" type="button" data-v="2" aria-pressed="false">Raro</button><button class="chip" type="button" data-v="3" aria-pressed="false">Lendário</button></div></div>
+			<button class="btn btn-ouro btn-p" id="pescar" type="button"><img src="img/i/vara.webp" alt="" width="24" height="24">Pescar um peixe</button>
+		</div>
+		<p class="atlas-conta" id="atlasConta" aria-live="polite">24 de 24 espécies</p>
+		<ul class="atlas" id="atlas"><li><button class="peixe" type="button" data-id="sardinha"><img src="img/peixe/sardinha.webp" alt="Sardinha · Praia Gancho" loading="lazy" width="150" height="72"><b>Sardinha</b><small class="raro-0">Comum · 12 cm – 22 cm</small></button></li><li><button class="peixe" type="button" data-id="peixeRecife"><img src="img/peixe/peixeRecife.webp" alt="Sargentinho · Praia Gancho" loading="lazy" width="150" height="72"><b>Sargentinho</b><small class="raro-0">Comum · 15 cm – 25 cm</small></button></li><li><button class="peixe" type="button" data-id="garoupa"><img src="img/peixe/garoupa.webp" alt="Garoupa · Praia Gancho" loading="lazy" width="150" height="72"><b>Garoupa</b><small class="raro-1">Incomum · 40 cm – 1,2 m</small></button></li><li><button class="peixe" type="button" data-id="manjuba"><img src="img/peixe/manjuba.webp" alt="Manjuba · Praia Gancho" loading="lazy" width="150" height="72"><b>Manjuba</b><small class="raro-0">Comum · 8 cm – 15 cm</small></button></li><li><button class="peixe" type="button" data-id="pampo"><img src="img/peixe/pampo.webp" alt="Pampo · Praia Gancho" loading="lazy" width="150" height="72"><b>Pampo</b><small class="raro-0">Comum · 25 cm – 45 cm</small></button></li><li><button class="peixe" type="button" data-id="tainha"><img src="img/peixe/tainha.webp" alt="Tainha · Praia Gancho" loading="lazy" width="150" height="72"><b>Tainha</b><small class="raro-0">Comum · 30 cm – 60 cm</small></button></li><li><button class="peixe" type="button" data-id="baiacu"><img src="img/peixe/baiacu.webp" alt="Baiacu · Praia Gancho" loading="lazy" width="150" height="72"><b>Baiacu</b><small class="raro-1">Incomum · 15 cm – 40 cm</small></button></li><li><button class="peixe" type="button" data-id="cirurgiao"><img src="img/peixe/cirurgiao.webp" alt="Cirurgião-azul · Praia Gancho" loading="lazy" width="150" height="72"><b>Cirurgião-azul</b><small class="raro-1">Incomum · 20 cm – 35 cm</small></button></li><li><button class="peixe" type="button" data-id="cioba"><img src="img/peixe/cioba.webp" alt="Cioba · Praia Gancho" loading="lazy" width="150" height="72"><b>Cioba</b><small class="raro-1">Incomum · 30 cm – 70 cm</small></button></li><li><button class="peixe" type="button" data-id="lula"><img src="img/peixe/lula.webp" alt="Lula · Praia Gancho" loading="lazy" width="150" height="72"><b>Lula</b><small class="raro-1">Incomum · 20 cm – 50 cm</small></button></li><li><button class="peixe" type="button" data-id="peixeVoador"><img src="img/peixe/peixeVoador.webp" alt="Peixe-voador · Praia Gancho" loading="lazy" width="150" height="72"><b>Peixe-voador</b><small class="raro-1">Incomum · 20 cm – 35 cm</small></button></li><li><button class="peixe" type="button" data-id="robalo"><img src="img/peixe/robalo.webp" alt="Robalo · Praia Gancho" loading="lazy" width="150" height="72"><b>Robalo</b><small class="raro-1">Incomum · 40 cm – 90 cm</small></button></li><li><button class="peixe" type="button" data-id="papagaio"><img src="img/peixe/papagaio.webp" alt="Peixe-papagaio · Praia Gancho" loading="lazy" width="150" height="72"><b>Peixe-papagaio</b><small class="raro-1">Incomum · 30 cm – 70 cm</small></button></li><li><button class="peixe" type="button" data-id="xareu"><img src="img/peixe/xareu.webp" alt="Xaréu · Praia Gancho" loading="lazy" width="150" height="72"><b>Xaréu</b><small class="raro-1">Incomum · 40 cm – 1 m</small></button></li><li><button class="peixe" type="button" data-id="peixeAnjo"><img src="img/peixe/peixeAnjo.webp" alt="Peixe-anjo · Praia Gancho" loading="lazy" width="150" height="72"><b>Peixe-anjo</b><small class="raro-2">Raro · 20 cm – 40 cm</small></button></li><li><button class="peixe" type="button" data-id="peixeLanterna"><img src="img/peixe/peixeLanterna.webp" alt="Peixe-lanterna · Praia Gancho" loading="lazy" width="150" height="72"><b>Peixe-lanterna</b><small class="raro-2">Raro · 5 cm – 12 cm</small></button></li><li><button class="peixe" type="button" data-id="dourado"><img src="img/peixe/dourado.webp" alt="Dourado · Praia Gancho" loading="lazy" width="150" height="72"><b>Dourado</b><small class="raro-2">Raro · 60 cm – 1,5 m</small></button></li><li><button class="peixe" type="button" data-id="barracuda"><img src="img/peixe/barracuda.webp" alt="Barracuda · Praia Gancho" loading="lazy" width="150" height="72"><b>Barracuda</b><small class="raro-2">Raro · 60 cm – 1,5 m</small></button></li><li><button class="peixe" type="button" data-id="moreia"><img src="img/peixe/moreia.webp" alt="Moreia · Praia Gancho" loading="lazy" width="150" height="72"><b>Moreia</b><small class="raro-2">Raro · 80 cm – 1,6 m</small></button></li><li><button class="peixe" type="button" data-id="atum"><img src="img/peixe/atum.webp" alt="Atum · Praia Gancho" loading="lazy" width="150" height="72"><b>Atum</b><small class="raro-2">Raro · 80 cm – 2 m</small></button></li><li><button class="peixe lendario" type="button" data-id="mero"><img src="img/peixe/mero.webp" alt="Mero · Praia Gancho" loading="lazy" width="150" height="72"><b>Mero</b><small class="raro-3">Lendário · 1,5 m – 2,5 m</small></button></li><li><button class="peixe lendario" type="button" data-id="agulhao"><img src="img/peixe/agulhao.webp" alt="Agulhão-bandeira · Praia Gancho" loading="lazy" width="150" height="72"><b>Agulhão-bandeira</b><small class="raro-3">Lendário · 1,2 m – 3 m</small></button></li><li><button class="peixe lendario" type="button" data-id="peixeLua"><img src="img/peixe/peixeLua.webp" alt="Peixe-lua · Praia Gancho" loading="lazy" width="150" height="72"><b>Peixe-lua</b><small class="raro-3">Lendário · 1 m – 2,5 m</small></button></li><li><button class="peixe lendario" type="button" data-id="marlim"><img src="img/peixe/marlim.webp" alt="Marlim-azul · Praia Gancho" loading="lazy" width="150" height="72"><b>Marlim-azul</b><small class="raro-3">Lendário · 1,5 m – 4 m</small></button></li></ul>
+		<p class="atlas-nada" id="atlasNada" hidden>Nenhum peixe assim. Solte um filtro.</p>
+	</div>
+</section>
+
+<!-- ============================================================ parecidos -->
+<section class="sec sec-parecidos" id="parecidos">
+	<div class="miolo">
+		<header class="sec-cab">
+			<h2 class="placa"><span>Para quem gosta de Raft, The Forest e jogos de sobrevivência</span></h2>
+			<p class="sec-texto">Se você curte survival craft, vai se sentir em casa. O Praia Gancho é um jogo independente, com ideias próprias e jeito de celular.</p>
+		</header>
+		<ul class="parecidos"><li class="revela"><img src="img/i/jangada.webp" alt="" width="56" height="56" loading="lazy"><h3>Raft</h3><p>Lance o gancho, puxe o que boia e aumente a jangada. Aqui é visto de cima, leve e feito para o celular.</p></li><li class="revela"><img src="img/i/coco.webp" alt="" width="56" height="56" loading="lazy"><h3>Stranded Deep</h3><p>Náufrago, mar aberto e ilhas para explorar, mas sem pressa: no modo Tranquilo a fome e a sede são leves.</p></li><li class="revela"><img src="img/i/mergulhar.webp" alt="" width="56" height="56" loading="lazy"><h3>Subnautica</h3><p>Mergulhe em recifes e navios naufragados com fôlego limitado, pérolas e criaturas do fundo.</p></li><li class="revela"><img src="img/i/fogo.webp" alt="" width="56" height="56" loading="lazy"><h3>The Forest</h3><p>Construa abrigo, cozinhe, plante e proteja a base de um perigo que ronda (aqui, o tubarão), com até 4 jogadores.</p></li><li class="revela"><img src="img/i/plantar.webp" alt="" width="56" height="56" loading="lazy"><h3>Don’t Starve Together</h3><p>Sobrevivência cooperativa com fogueira, comida e clima: dia, noite, chuva, frio e tempestade.</p></li><li class="revela"><img src="img/i/vara.webp" alt="" width="56" height="56" loading="lazy"><h3>Dredge</h3><p>Pesca tranquila e criaturas misteriosas: 24 espécies de peixe, cada uma com o seu lugar e a sua hora.</p></li></ul>
+		<h3 class="sub-titulo">O que o Praia Gancho tem de diferente</h3>
+		<ul class="difs"><li><img src="img/i/perola.webp" alt="" width="32" height="32" loading="lazy">Feito para o celular: visão de cima, controles de toque e jogo sem internet obrigatória.</li><li><img src="img/i/perola.webp" alt="" width="32" height="32" loading="lazy">Tranquilo de verdade: modos Tranquilo, Normal, Difícil e Criativo.</li><li><img src="img/i/perola.webp" alt="" width="32" height="32" loading="lazy">Gancho preciso: você mira e acerta, não existe mira automática.</li><li><img src="img/i/perola.webp" alt="" width="32" height="32" loading="lazy">Jogue junto: até 4 náufragos, no Wi-Fi ou pela internet.</li><li><img src="img/i/perola.webp" alt="" width="32" height="32" loading="lazy">Demo grátis no navegador, sem instalar nada.</li></ul>
+		<p class="aviso-marcas">Raft, Stranded Deep, Subnautica, The Forest, Don’t Starve Together e Dredge são marcas dos seus respectivos donos, citadas só para comparação. O Praia Gancho é um jogo independente e não tem ligação com eles.</p>
+	</div>
+</section>
+
+<!-- ============================================================ momentos -->
+<section class="sec sec-momentos" id="momentos">
+	<div class="miolo">
+		<header class="sec-cab">
+			<h2 class="placa"><span>Direto do mar</span></h2>
+			<p class="sec-texto">Trechos de jogo de verdade.</p>
+		</header>
+		<ul class="clipes" id="clipes"><li><figure class="clipe revela"><img src="video/horta.webp" alt="Da horta ao prato · Praia Gancho" loading="lazy" width="960" height="540"><video muted loop playsinline preload="none" poster="video/horta.webp" data-src="video/horta.mp4" aria-label="Da horta ao prato"></video><figcaption>Da horta ao prato</figcaption></figure></li><li><figure class="clipe revela"><img src="video/tubarao.webp" alt="Por um fio · Praia Gancho" loading="lazy" width="960" height="540"><video muted loop playsinline preload="none" poster="video/tubarao.webp" data-src="video/tubarao.mp4" aria-label="Por um fio"></video><figcaption>Por um fio</figcaption></figure></li><li><figure class="clipe revela"><img src="video/tempestade.webp" alt="A tempestade · Praia Gancho" loading="lazy" width="960" height="540"><video muted loop playsinline preload="none" poster="video/tempestade.webp" data-src="video/tempestade.mp4" aria-label="A tempestade"></video><figcaption>A tempestade</figcaption></figure></li><li><figure class="clipe revela"><img src="video/mergulho.webp" alt="O último fôlego · Praia Gancho" loading="lazy" width="960" height="540"><video muted loop playsinline preload="none" poster="video/mergulho.webp" data-src="video/mergulho.mp4" aria-label="O último fôlego"></video><figcaption>O último fôlego</figcaption></figure></li></ul>
+	</div>
+</section>
+
+<!-- ============================================================ jogar -->
+<section class="sec sec-jogar" id="jogar">
+	<div class="miolo">
+		<header class="sec-cab">
+			<h2 class="placa"><span>Escolha onde jogar</span></h2>
+			<p class="sec-texto">O mesmo mar, em três lugares.</p>
+		</header>
+		<ul class="lojas">
+			<li class="loja loja-play">
+				<img class="loja-arte" src="img/loja-play-pt.webp" alt="Praia Gancho · Google Play" width="800" height="391" loading="lazy">
+				<img class="loja-icone" src="img/icone-192.png" alt="" width="64" height="64" loading="lazy">
+				<h3>Google Play</h3>
+				<em>Android · Grátis</em>
+				<p>O jogo completo: história, mar gigante, mergulho, bichos e jogar junto.</p>
+				<a class="btn btn-verde" href="https://play.google.com/store/apps/details?id=br.com.praiamar.praiagancho&amp;hl=pt_BR&amp;referrer=utm_source%3Dsite%26utm_medium%3Dhotsite%26utm_campaign%3Djogar" rel="noopener">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.2v17.6c0 .6.7 1 1.2.6L21 12 6.2 2.6C5.7 2.2 5 2.6 5 3.2z"/></svg>Baixar no Google Play</a>
+			</li>
+			<li class="loja loja-ms">
+				<img class="loja-arte" src="img/tela-pt-3.webp" alt="Praia Gancho · Microsoft Store" width="1600" height="900" loading="lazy">
+				<img class="loja-icone" src="img/icone-192.png" alt="" width="64" height="64" loading="lazy">
+				<h3>Microsoft Store</h3>
+				<em>Windows</em>
+				<p>O jogo completo no computador, com teclado, mouse ou controle.</p>
+				<a class="btn btn-azul" href="https://apps.microsoft.com/detail/9NF1RS4X7NVP?hl=pt-br" rel="noopener">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5l8.2-1.1v8H3zM12.2 3.3L21 2v9.4h-8.8zM3 12.6h8.2v8L3 19.500zM12.2 12.6H21V22l-8.8-1.300z"/></svg>Baixar na Microsoft Store</a>
+			</li>
+			<li class="loja loja-itch">
+				<img class="loja-arte" src="img/itch-capa.webp" alt="Praia Gancho · itch.io demo" width="630" height="500" loading="lazy">
+				<img class="loja-icone" src="img/icone-192.png" alt="" width="64" height="64" loading="lazy">
+				<h3>Demo no itch.io</h3>
+				<em>Grátis · No navegador</em>
+				<p>O primeiro capítulo, até o rádio responder. Roda no computador e no celular, sem instalar nada.</p>
+				<a class="btn btn-ouro" href="https://megashooterx.itch.io/praia-gancho" rel="noopener">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14l3 5v2.500a2.500 2.500 0 01-4.500 1.500 2.500 2.500 0 01-3.500 0 2.500 2.500 0 01-3.500 0 2.500 2.500 0 01-3.500 0A2.500 2.500 0 012 10.500V8zM5 13.500c.7 0 1.400-.2 2-.6V21h10v-8.100c.6.4 1.300.6 2 .6V21a1 1 0 01-1 1H6a1 1 0 01-1-1z"/></svg>Jogar a demo grátis</a>
+			</li>
+		</ul>
+	</div>
+</section>
+
+<!-- ============================================================ perguntas -->
+<section class="sec sec-faq" id="faq">
+	<div class="miolo miolo-f">
+		<header class="sec-cab">
+			<h2 class="placa"><span>Perguntas rápidas</span></h2>
+		</header>
+		<div class="faq" id="faqLista"><details><summary>Existe um jogo parecido com Raft para celular?</summary><p>Existe: o Praia Gancho é um jogo de sobrevivência numa jangada para Android e Windows, com gancho, construção, pesca, mergulho e jogar junto. Experimente a demo grátis no navegador.</p></details><details><summary>É grátis?</summary><p>No Android é grátis para baixar, e a demo do itch.io é grátis e sem cadastro. Os detalhes de cada loja estão na página dela.</p></details><details><summary>Precisa de internet?</summary><p>Não é obrigatória: o jogo foi feito para jogar sem internet, com o celular deitado. Só jogar junto e o placar pedem conexão.</p></details><details><summary>Dá para jogar com amigos?</summary><p>Dá: até 4 náufragos na mesma jangada, no Wi-Fi de casa ou pela internet, numa sala aberta ou com um código.</p></details><details><summary>Dá para jogar o Praia Gancho no PC?</summary><p>Dá: há a versão para Windows na Microsoft Store e a demo grátis no navegador, no itch.io.</p></details><details><summary>Qual a diferença entre a demo e o jogo completo?</summary><p>A demo é o primeiro capítulo, até o rádio responder, e roda no navegador. No jogo completo estão a história inteira, o mar gigante, o mergulho, os motores, os bichos e jogar junto.</p></details><details><summary>Tem para iPhone?</summary><p>Por enquanto só para Android e Windows. A demo roda no navegador de qualquer aparelho.</p></details><details><summary>Achei um erro ou tenho uma ideia.</summary><p>Conte na sua avaliação da loja ou use o contato da página de privacidade. A gente lê tudo e corrige.</p></details></div>
+	</div>
+</section>
 </main>
+
+<footer class="rodape">
+	<div class="rodape-onda" aria-hidden="true"></div>
+	<div class="miolo rodape-in">
+		<img class="rodape-logo" src="img/logo.webp" alt="Praia Gancho" width="160" height="92" loading="lazy">
+		<p>Um jogo da Praia Mar Dev.</p>
+		<nav class="rodape-links" aria-label="Rodapé">
+			<a href="privacidade.html">Política de privacidade</a>
+			<a href="exclusao-de-dados.html">Exclusão de dados</a>
+			<a href="privacidade.html">Contato</a>
+			<a href="https://play.google.com/store/apps/details?id=br.com.praiamar.praiagancho&amp;hl=pt_BR&amp;referrer=utm_source%3Dsite%26utm_medium%3Dhotsite%26utm_campaign%3Drodape" rel="noopener">Google Play</a>
+			<a href="https://apps.microsoft.com/detail/9NF1RS4X7NVP?hl=pt-br" rel="noopener">Microsoft Store</a>
+			<a href="https://megashooterx.itch.io/praia-gancho" rel="noopener">itch.io</a>
+			<a href="wiki/">Wiki do Praia Gancho</a>
+			<a href="#topo">Voltar ao topo</a>
+		</nav>
+		
+		<nav class="rodape-langs" aria-label="Idioma"><a href="" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="en/" hreflang="en" lang="en">English</a> <a href="es/" hreflang="es" lang="es">Español</a> <a href="fr/" hreflang="fr" lang="fr">Français</a> <a href="de/" hreflang="de" lang="de">Deutsch</a> <a href="it/" hreflang="it" lang="it">Italiano</a> <a href="id/" hreflang="id" lang="id">Bahasa Indonesia</a> <a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="tr/" hreflang="tr" lang="tr">Türkçe</a> <a href="ru/" hreflang="ru" lang="ru">Русский</a> <a href="pl/" hreflang="pl" lang="pl">Polski</a> <a href="zh-cn/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a href="zh-tw/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="ja/" hreflang="ja" lang="ja">日本語</a> <a href="ko/" hreflang="ko" lang="ko">한국어</a></nav>
+		<p class="rodape-c">© 2026 Praia Mar Dev</p>
+	</div>
+</footer>
+
+<!-- A carta da Iara -->
+<div class="carta-fundo" id="cartaFundo" hidden>
+	<div class="carta" id="carta" role="dialog" aria-modal="true" aria-labelledby="cartaQuem" tabindex="-1">
+		<button class="carta-x" id="cartaX" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+		<img class="carta-garrafa" src="img/i/garrafa.webp" alt="" width="72" height="72">
+		<p class="carta-quem" id="cartaQuem">Do bilhete do primeiro capítulo</p>
+		<p class="carta-l">Dia 2. Jogo uma garrafa por dia. Sou Iara, do barco Maré Mansa. A tempestade levou dois dos nossos.</p>
+		<p class="carta-l">Se você é um deles, ou se achou um deles: na cabana do Coqueiral deixei sementes e corda. A entrada é entre as estacas com bandeira.</p>
+		<p class="carta-l carta-eu">Maré Mansa... esse nome aperta alguma coisa no meu peito.</p>
+		<div class="botoes botoes-c">
+			<a class="btn btn-ouro btn-p" href="https://megashooterx.itch.io/praia-gancho" rel="noopener">Jogar a demo grátis</a>
+			<a class="btn btn-verde btn-p" href="https://play.google.com/store/apps/details?id=br.com.praiamar.praiagancho&amp;hl=pt_BR&amp;referrer=utm_source%3Dsite%26utm_medium%3Dhotsite%26utm_campaign%3Dcarta" rel="noopener">Baixar no Google Play</a>
+		</div>
+	</div>
+</div>
+
+<script src="js/t-pt.js"></script>
+<script src="js/textos.js"></script>
+<script src="js/gancho.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

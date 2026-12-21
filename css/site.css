@@ -524,6 +524,15 @@ html[lang='en'] .caps-lista li::before { content: 'Ch. ' counter(cap); }
 	.sugestao { font-size: 0.9rem; }
 }
 
+/* Selos oficiais das lojas (arte das lojas, sem alterar: só o tamanho muda) */
+.selo { display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; transition: transform 0.15s, filter 0.15s; }
+.selo:hover { transform: translateY(-3px); filter: brightness(1.08); }
+.selo img { display: block; height: 64px; width: auto; }
+.selo-ms img { height: 48px; }
+.hero .botoes { align-items: center; }
+.loja .selo { margin-top: auto; }
+@media (max-width: 640px) { .hero .botoes .selo { align-self: center; } }
+
 /* ------------------------------------------------------------ entrada ao rolar */
 .revela { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
 .revela.ve { opacity: 1; transform: none; }

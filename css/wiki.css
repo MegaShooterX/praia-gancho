@@ -81,14 +81,51 @@ body.wiki-pg { background: var(--mar-0); }
 .wiki-cta span { color: #d9eef0; }
 .ficha-wiki { display: inline-block; margin-top: 0.8rem; font-weight: 900; color: var(--ouro); }
 
+/* Páginas "jogo parecido com ..." e imprensa */
+.sim h2 { margin-top: 2.2rem; }
+.sim > h2:first-child { margin-top: 0; }
+.sim h3 { margin: 1.5rem 0 0.7rem; color: #fff; }
+.sim > p { margin-top: 0.6rem; }
+.sim-intro { font-size: 1.15rem; color: #eaf6f7; }
+.sim-foto { margin: 1.4rem 0 0; }
+.sim-foto img { display: block; width: 100%; height: auto; border-radius: 18px; border: 3px solid #c9803c; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4); }
+.sim-lista { display: grid; gap: 0.55rem; }
+.sim-lista li { position: relative; padding: 0.7rem 1rem 0.7rem 3rem; border-radius: 14px; background: rgba(7, 42, 60, 0.62); border: 2px solid rgba(255, 255, 255, 0.12); font-weight: 700; line-height: 1.4; }
+.sim-lista li::before { content: ''; position: absolute; left: 0.95rem; top: 50%; width: 1.3rem; height: 1.3rem; margin-top: -0.65rem; border-radius: 50%; background: #58c26a; }
+.sim-lista.ok li::after { content: ''; position: absolute; left: 1.42rem; top: 50%; width: 0.3rem; height: 0.6rem; margin-top: -0.42rem; border: solid #06301c; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.sim-lista.dif li::before { background: var(--ouro); }
+.sim-lista.dif li::after { content: ''; position: absolute; left: 1.37rem; top: 50%; width: 0.46rem; height: 0.46rem; margin-top: -0.23rem; border-radius: 50%; background: var(--ouro-3); }
+.sim-tabela { width: 100%; border-collapse: separate; border-spacing: 0 0.4rem; }
+.sim-tabela th { width: 30%; text-align: left; vertical-align: top; padding: 0.7rem 1rem; color: var(--ouro); font-weight: 900; background: rgba(7, 42, 60, 0.85); border-radius: 12px 0 0 12px; }
+.sim-tabela td { padding: 0.7rem 1rem; font-weight: 700; background: rgba(7, 42, 60, 0.55); border-radius: 0 12px 12px 0; line-height: 1.45; }
+.depo { margin: 2rem 0 0; padding: 1.2rem 1.4rem; border-left: 6px solid var(--ouro); border-radius: 0 16px 16px 0; background: rgba(255, 211, 110, 0.1); }
+.depo p { font-size: clamp(1.15rem, 2.6vw, 1.4rem); font-weight: 900; font-style: italic; line-height: 1.35; }
+.depo footer { margin-top: 0.4rem; font-weight: 700; opacity: 0.85; font-size: 0.95rem; }
+.sim .aviso-marcas { margin-top: 2.2rem; }
+.sim .wiki-cartoes h2 { margin-top: 0.2rem; color: var(--ouro); }
+.press-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.8rem; margin-top: 0.9rem; }
+.press-grade a { display: grid; gap: 0.25rem; height: 100%; padding: 0.6rem; border-radius: 14px; background: rgba(7, 42, 60, 0.62); border: 2px solid rgba(255, 255, 255, 0.12); text-decoration: none; text-align: center; transition: transform 0.2s, border-color 0.2s; }
+.press-grade a:hover { transform: translateY(-3px); border-color: var(--ouro); }
+.press-grade img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+.press-grade.marca img { object-fit: contain; padding: 0.4rem; background: rgba(255, 255, 255, 0.06); }
+.press-grade span { font-weight: 900; line-height: 1.25; }
+.press-grade small { color: var(--ouro); font-weight: 800; }
+.press-links { display: grid; gap: 0.5rem; }
+.press-links li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; padding: 0.65rem 1rem; border-radius: 12px; background: rgba(7, 42, 60, 0.62); border: 2px solid rgba(255, 255, 255, 0.12); }
+.press-links a { color: var(--ouro); font-weight: 900; }
+.press-links small { opacity: 0.75; word-break: break-all; }
+
 @media (max-width: 980px) {
-	.wiki-grade { grid-template-columns: 1fr; }
-	.wiki-lado { position: static; }
+	.wiki-grade { grid-template-columns: minmax(0, 1fr); }
+	.wiki-lado { position: static; min-width: 0; }
 	.wiki-lado ul { display: flex; overflow-x: auto; gap: 0.5rem; padding-bottom: 0.4rem; margin: 0 -1.2rem; padding-inline: 1.2rem; }
 	.wiki-lado a { white-space: nowrap; flex: none; }
 	.peixe-ficha { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
 	.cards-wiki { grid-template-columns: 1fr; }
+	.sim-tabela th { width: 36%; padding: 0.6rem 0.7rem; }
+	.sim-tabela td { padding: 0.6rem 0.7rem; }
+	.press-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.passo { grid-template-columns: 36px 1fr; padding: 0.8rem; }
 }

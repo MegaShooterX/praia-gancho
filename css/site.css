@@ -524,6 +524,15 @@ html[lang='en'] .caps-lista li::before { content: 'Ch. ' counter(cap); }
 	.sugestao { font-size: 0.9rem; }
 }
 
+.parecidos h3 a { color: inherit; text-decoration: none; }
+.parecidos h3 a:hover { text-decoration: underline; }
+.par-mais { display: inline-block; margin-top: 0.6rem; font-weight: 900; color: var(--ouro); text-decoration: none; }
+.par-mais:hover { text-decoration: underline; }
+.rodape-sim { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1rem; max-width: 760px; font-size: 0.92rem; }
+.rodape-sim b { opacity: 0.8; }
+.rodape-sim a { color: #bfe3ea; font-weight: 700; text-decoration: none; }
+.rodape-sim a:hover { color: var(--ouro); text-decoration: underline; }
+
 /* Selos oficiais das lojas (arte das lojas, sem alterar: só o tamanho muda) */
 .selo { display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; transition: transform 0.15s, filter 0.15s; }
 .selo:hover { transform: translateY(-3px); filter: brightness(1.08); }

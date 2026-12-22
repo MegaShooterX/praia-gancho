@@ -600,3 +600,14 @@ html[lang='en'] .caps-lista li::before { content: 'Ch. ' counter(cap); }
 	*, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
 	.revela { opacity: 1; transform: none; }
 }
+
+/* ------------------------------------------------------------ jogar junto em três passos */
+.sec-junto { background: linear-gradient(180deg, #0a3046, var(--mar-1)); }
+.junto-passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; counter-reset: none; }
+.junto-passos li { position: relative; padding: 1.5rem 1.3rem 1.3rem; border-radius: 18px; background: rgba(7, 42, 60, 0.62); border: 2px solid rgba(255, 255, 255, 0.13); text-align: center; }
+.junto-n { display: grid; place-items: center; width: 3rem; height: 3rem; margin: 0 auto 0.7rem; border-radius: 50%; background: var(--ouro); color: #3a2206; font-weight: 900; font-size: 1.5rem; box-shadow: 0 4px 0 #9a5a1c; }
+.junto-passos h3 { margin: 0 0 0.35rem; font-size: 1.2rem; font-weight: 900; color: var(--ouro); }
+.junto-passos p { color: #d9eef0; line-height: 1.5; }
+.junto-passos p b { color: #fff; }
+.junto-link { margin-top: 1.6rem; text-align: center; }
+@media (max-width: 760px) { .junto-passos { grid-template-columns: 1fr; } }

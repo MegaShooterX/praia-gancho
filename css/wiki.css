@@ -129,3 +129,18 @@ body.wiki-pg { background: var(--mar-0); }
 	.press-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.passo { grid-template-columns: 36px 1fr; padding: 0.8rem; }
 }
+
+/* ------------------------------------------------------------ guia de jogar junto, páginas por assunto, itens */
+.guia-passos { display: grid; gap: 0.6rem; counter-reset: g; margin: 0; padding: 0; list-style: none; }
+.guia-passos li { position: relative; counter-increment: g; padding: 0.8rem 1rem 0.8rem 3.4rem; border-radius: 14px; background: rgba(7, 42, 60, 0.62); border: 2px solid rgba(255, 255, 255, 0.12); line-height: 1.5; }
+.guia-passos li::before { content: counter(g); position: absolute; left: 0.8rem; top: 0.7rem; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--ouro); color: #3a2206; font-weight: 900; }
+.guia-passos b, .sim-intro b, .guia p b, .sim-lista b { color: var(--ouro); }
+.tema-peixes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.8rem; margin: 0 0 1.2rem; padding: 0; list-style: none; }
+.tema-peixes a { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; padding: 0.8rem 0.6rem; border-radius: 14px; background: rgba(7, 42, 60, 0.62); border: 2px solid rgba(255, 255, 255, 0.12); color: #fff; text-decoration: none; text-align: center; }
+.tema-peixes a:hover { border-color: var(--ouro); }
+.tema-peixes img { width: 100%; max-width: 150px; height: auto; }
+.itens-wiki { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.itens-wiki .card-wiki { align-items: center; }
+.itens-wiki h3 { margin: 0; font-size: 1rem; }
+.grupo-wiki .tags { justify-content: flex-start; }
+.grupo-wiki .tags li { text-transform: none; }
